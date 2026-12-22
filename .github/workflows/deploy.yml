@@ -1,0 +1,80 @@
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the site and refresh its security policy
+        shell: python
+        run: |
+          import base64, hashlib, json, os, pathlib, re, shutil, subprocess, sys
+
+          root, out = pathlib.Path("."), pathlib.Path("_site")
+          def fail(msg): sys.exit(f"::error::{msg}")
+
+          for name in ("index.html", "three.min.js", "og.png", "robots.txt", "sitemap.xml", "llms.txt"):
+              if not (root / name).is_file() or not (root / name).stat().st_size:
+                  fail(f"{name} is missing or empty")
+
+          page = (root / "index.html").read_bytes().decode("utf-8")
+          if "\r" in page: page = page.replace("\r\n", "\n")
+
+          # Structured data for Google and AI search must be valid JSON
+          blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+          if not blocks: fail("structured data is missing")
+          for b in blocks:
+              try: json.loads(b)
+              except ValueError as e: fail(f"structured data is broken: {e}")
+
+          for need in ("<title>", 'name="description"', 'rel="canonical" href="https://prashantrdalai.com/"'):
+              if need not in page: fail(f"index.html no longer has {need}")
+
+          # Every inline script must parse, then its fingerprint goes in the security policy
+          scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+          if not scripts: fail("the page script is missing")
+          hashes = []
+          for code in scripts:
+              pathlib.Path("/tmp/check.js").write_text(code, encoding="utf-8")
+              r = subprocess.run(["node", "--check", "/tmp/check.js"], capture_output=True, text=True)
+              if r.returncode: print(r.stderr); fail("JavaScript error in index.html, not publishing")
+              hashes.append("'sha256-" + base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() + "'")
+          page, n = re.subn(r"script-src 'self'(?: 'sha256-[^']+')*;", lambda m: "script-src 'self' " + " ".join(hashes) + ";", page, count=1)
+          if n != 1: fail("the Content-Security-Policy tag is missing from index.html")
+
+          shutil.copytree(root, out, ignore=shutil.ignore_patterns(".git", ".github", "_site", "README.md"))
+          (out / "index.html").write_bytes(page.encode("utf-8"))
+          print("All checks passed")
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
