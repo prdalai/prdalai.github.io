@@ -2,7 +2,7 @@
 
 > AI and Flutter app developer, speaker and community lead in Mumbai, India. Looking for AI developer, lead AI developer and lead app developer roles in Bengaluru (Bangalore). Contact: dalaiprashant726@gmail.com
 
-Website: https://prdalai.github.io/
+Website: https://prashantrdalai.com/
 
 ## Common questions
 - What does Prashant R Dalai build? Mobile apps for Android and iOS in Flutter, often with AI. Examples are GrainSafe, which rates food ingredients using the Gemini API, and Khoj, an interview coaching app that won a build-in-public award in the Dreamflow Buildathon.
