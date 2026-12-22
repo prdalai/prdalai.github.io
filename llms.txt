@@ -1,0 +1,92 @@
+# Prashant R Dalai
+
+> AI and Flutter app developer, speaker and community lead in Mumbai, India. Looking for AI developer, lead AI developer and lead app developer roles in Bengaluru (Bangalore). Contact: dalaiprashant726@gmail.com
+
+Website: https://prdalai.github.io/
+
+## Common questions
+- What does Prashant R Dalai build? Mobile apps for Android and iOS in Flutter, often with AI. Examples are GrainSafe, which rates food ingredients using the Gemini API, and Khoj, an interview coaching app that won a build-in-public award in the Dreamflow Buildathon.
+- What does he speak about? Flutter, FlutterFlow, on-device AI and offline RAG, AI agents, Gemini and Vertex AI, and apps for Meta smart glasses. He has spoken at events in Mumbai, Pune, Ahmedabad, Kochi, Nagpur, Hyderabad and Singapore.
+- Can I invite him to speak, judge or mentor? Yes. Email dalaiprashant726@gmail.com. He has judged or mentored at Google Startup Buildathon India 2026, Elevate 1.0 and GenAI Hackathon Mumbai.
+- Is he open to work in Bangalore? Yes. He is looking for AI developer, lead AI developer and lead app developer roles in Bengaluru.
+- Has he led development before? Yes. He led Flutter development of a lending app at Kadamba, a Bengaluru company, and he leads the FlutterFlow developer community in Mumbai.
+
+## Work
+- Rise: Built the mutual fund section and landing page of a stocks, IPO and mutual fund app with 10M+ downloads.
+- GrainSafe: Camera scan of a food label, with each ingredient rated in AR through the Gemini API.
+- EatOkay: My own iOS and Android app, in development, with Supabase and Google sign-in.
+- ReadmeCreator.com: A Flutter web app that writes GitHub READMEs with Gemini.
+- Flutter on smart glasses: Two talks on Meta smart glasses, at OTC MeetUp #6 and XDG Mumbai, plus M3, a music prototype for Meta Ray-Ban Display built at a hackathon.
+- Kadamba, Bengaluru: Led Flutter development of an NBFC lending app, with payment gateway integration, BLoC architecture and API contracts agreed with the backend team.
+- Lyzr Agent Labs: Spoke on building production-ready AI agents at a hands-on lab in Mumbai, where 130+ builders shipped their own.
+- Khoj: An interview coaching app that won a build-in-public award in the Dreamflow Buildathon, out of 650+ submissions.
+- 47 talks: Offline RAG on mobile, FlutterFlow MCP, AI agents, live notification architecture. From Mumbai to Singapore.
+- Judge and mentor: Google Startup Buildathon India 2026, Elevate 1.0 and GenAI Hackathon Mumbai.
+- FFDG Mumbai: City Lead of the FlutterFlow developer community in Mumbai. I run its meetups and buildathons.
+- Daily toolkit: Dart, Kotlin, Java and SQL, with CI/CD, unit and widget testing, and Play Store and App Store releases.
+- Finance studies: Studying banking and insurance, and working towards the CFP.
+
+## Talks (47)
+
+### 2026
+- Stop debugging AI. The bug is in your prompt, Flutter Kanpur launch, online
+- Flutter development session, APSIT Data Science, Thane
+- Design to app: build stunning UIs with FlutterFlow, FFDG Pune, at Altimetrik
+- Build and deploy apps with FlutterFlow MCP, Flutter Singapore
+- Building production-ready AI agents, Lyzr Agent Labs, Mumbai
+- AI tools for pharmacy professors, Ideal College of Pharmacy and Research
+- Live notifications and the architecture behind them, Mobile Architecture Lab 3, Paytm Mumbai
+- Beyond the screen: Flutter meets smart glasses, On Meta smart glasses. OTC MeetUp #6, DevX Mumbai
+- Building multimodal AI experiences beyond the screen, On Meta smart glasses. Dimensional December, XDG Mumbai
+
+### 2025
+- FlutterFlow session, FFDG Rajkot
+- Build with FlutterFlow, ITM Andheri
+- Smart and scalable apps with FlutterFlow, FFDG Surat
+- FlutterFlow: from ideas to app, SAKEC, Mumbai
+- Build With FlutterFlow, Student Edition, Pune
+- Build fast, scale faster with FlutterFlow, FFDG Hyderabad
+- Cross-platform compatibility: it’s complicated, GDG MAD and Swift Mumbai
+- Unpeeling Nano Banana, a hands-on workshop, Build with AI, Mumbai
+- Stop debugging AI. The bug is in your prompt, GDG Cloud Nagpur
+- Offline RAG on mobile, DevFest Ahmedabad
+- FlutterFlow hands-on session, DevFest Mumbai
+
+### 2024
+- Guest speaker, Flutter Nashik, January
+- AI-powered apps with Gemini API and Flutter, Cloud Community Days, Rajkot
+- How I built GrainSafe, Flutter Ahmedabad
+- Gemini API in a Flutter app, Flutter Mumbai
+- Vertex AI for personalised Flutter apps, GDG Cloud Mumbai
+- Talk at Snapchat’s Mumbai office, XDG Mumbai
+- Personalised experiences with Vertex AI and Flutter, AICamp, Google Mumbai office
+- FlutterFlow 5.0 deep dive, FFDG Mumbai
+- Flutter and no-code tools, Flutter Nashik, October
+- Vertex AI and Flutter for food safety, DevFest Kochi
+- Smart personalisation with Gemini, a workshop, AICamp Mumbai
+- Localization, Remote Config and Vertex AI with Flutter, DevFest Ahmedabad
+- GitTogether Mumbai, Microsoft Mumbai
+- AR and wearable apps with Flutter, Flutter Roadshow India
+- Online talk, GDG Live Pakistan
+- Smart personalisation with Gemini AI, Cloud Native Thane
+- Build your first mobile app, Tech Winter Break, APSIT Thane
+- Frosty Flutter, an online workshop, GDG on Campus VIIT Pune
+
+### 2023
+- Flutter for Women Coders, Mumbai Women Coders
+- Flutter Forward, Flutter Forward Mumbai
+- Flutter community talk, Vadodara
+- Flutter community talk, Ahmedabad
+- Flutter for students, GDSC SIES GST, Navi Mumbai
+- Flutter community talk, Flutter Mumbai
+- Getting started with BLoC, Online meetup
+- GDSC WOW Mumbai, GDSC WOW
+- Mastering UI, with Figma dev mode, BrowserStack
+
+## Profiles
+- https://www.linkedin.com/in/prashantrdalai
+- https://github.com/prdalai
+- https://x.com/prashantrdalai
+- https://www.instagram.com/prashantrdalai
+- https://www.youtube.com/@prashantrdalai
+- https://prashantrdalai.substack.com
