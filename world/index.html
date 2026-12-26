@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e0a08">
+<title>Private</title>
+<style>
+@font-face{font-family:IS;src:url(serif.ttf) format("truetype")}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0e0a08;color:#f7eee0;font:400 17px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh;padding:24px}
+form{width:min(100%,340px);text-align:center}
+h1{font:400 44px/1.15 IS,Georgia,serif;margin:0 0 28px}
+label{display:block;color:#dec8ac;margin-bottom:10px}
+input{width:100%;font-size:18px;padding:14px 4px;text-align:center;color:inherit;background:none;border:0;border-bottom:1px solid #6d5a49;border-radius:0}
+input:focus-visible{outline:none;border-bottom:2px solid #f7eee0}
+button{margin-top:28px;font:400 24px/1 IS,Georgia,serif;color:#0e0a08;background:#f0dcc0;border:0;border-radius:99px;padding:15px 40px;cursor:pointer}
+button:focus-visible{outline:2px solid #f7eee0;outline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+#msg{min-height:26px;margin:20px 0 0;color:#dec8ac}
+video{position:fixed;inset:0;width:100%;height:100%;background:#0e0a08;object-fit:contain}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="f">
+<h1>This is private.</h1>
+<label for="p">Password</label>
+<input id="p" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<button id="b">Open</button>
+<p id="msg" role="status"></p>
+</form>
+<video id="v" controls playsinline hidden></video>
+<script>
+const C={"iter":600000,"salt":"foxoxxiHJZyx981vfr+Ocw==","checkIv":"K1wWTnd6jzL9PbJu","check":"fL7puB0QbOIIDPYe5hRrTX+6","parts":[{"f":"00.bin","iv":"T5zOSo1fPZRTfRR1"},{"f":"01.bin","iv":"s7NGNk2ZPIi4hHtb"},{"f":"02.bin","iv":"zJG1PvuksTPAgVvA"},{"f":"03.bin","iv":"xPeqlMEBUXr5QzW8"},{"f":"04.bin","iv":"DwDS3+5VltRW+rqs"},{"f":"05.bin","iv":"yYeR/x9TvB1+wCfi"},{"f":"06.bin","iv":"pOb1GUpk7VfdCBp+"},{"f":"07.bin","iv":"PbDn3bbG4hkVHpJZ"},{"f":"08.bin","iv":"RNMr0nStTUXQHaN4"},{"f":"09.bin","iv":"WPtzHdzfZ1FU8Nex"},{"f":"10.bin","iv":"/HKCg/LGO0ayBamy"},{"f":"11.bin","iv":"4WgCjlvrWRjn32B4"},{"f":"12.bin","iv":"f2VCEgXw+dVlATW6"},{"f":"13.bin","iv":"VlBAco+jQ9XndoHD"},{"f":"14.bin","iv":"oFsJfqRmwXY0cHVd"},{"f":"15.bin","iv":"4kMjMoNBZbJjTycj"},{"f":"16.bin","iv":"tzSag8tIj2ffo9xy"}]},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+$('f').onsubmit=async e=>{
+  e.preventDefault();$('b').disabled=true;$('msg').textContent='Checking…';
+  try{
+    const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode($('p').value.trim().toLowerCase().replace(/[\s-]+/g,'-')),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(C.salt),iterations:C.iter},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+    try{await crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.checkIv)},key,un(C.check))}
+    catch{$('msg').textContent='That password isn’t right.';$('b').disabled=false;$('p').select();return}
+    const parts=[];
+    for(let i=0;i<C.parts.length;i++){
+      $('msg').textContent='Loading… '+Math.round(100*i/C.parts.length)+'%';
+      const r=await fetch(C.parts[i].f);if(!r.ok)throw 0;
+      parts.push(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.parts[i].iv)},key,await r.arrayBuffer())]));
+    }
+    const v=$('v');v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+    $('f').hidden=true;v.hidden=false;v.focus();v.play().catch(()=>{});
+  }catch{$('msg').textContent='It didn’t load. Check your connection and try again.';$('b').disabled=false}
+};
+</script>
+</body>
+</html>
