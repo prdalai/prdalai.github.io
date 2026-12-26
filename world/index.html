@@ -35,7 +35,7 @@ video{position:fixed;inset:0;width:100%;height:100%;background:#0e0a08;object-fi
 </form>
 <video id="v" controls playsinline hidden></video>
 <script>
-const C={"iter":600000,"salt":"foxoxxiHJZyx981vfr+Ocw==","checkIv":"K1wWTnd6jzL9PbJu","check":"fL7puB0QbOIIDPYe5hRrTX+6","parts":[{"f":"00.bin","iv":"T5zOSo1fPZRTfRR1"},{"f":"01.bin","iv":"s7NGNk2ZPIi4hHtb"},{"f":"02.bin","iv":"zJG1PvuksTPAgVvA"},{"f":"03.bin","iv":"xPeqlMEBUXr5QzW8"},{"f":"04.bin","iv":"DwDS3+5VltRW+rqs"},{"f":"05.bin","iv":"yYeR/x9TvB1+wCfi"},{"f":"06.bin","iv":"pOb1GUpk7VfdCBp+"},{"f":"07.bin","iv":"PbDn3bbG4hkVHpJZ"},{"f":"08.bin","iv":"RNMr0nStTUXQHaN4"},{"f":"09.bin","iv":"WPtzHdzfZ1FU8Nex"},{"f":"10.bin","iv":"/HKCg/LGO0ayBamy"},{"f":"11.bin","iv":"4WgCjlvrWRjn32B4"},{"f":"12.bin","iv":"f2VCEgXw+dVlATW6"},{"f":"13.bin","iv":"VlBAco+jQ9XndoHD"},{"f":"14.bin","iv":"oFsJfqRmwXY0cHVd"},{"f":"15.bin","iv":"4kMjMoNBZbJjTycj"},{"f":"16.bin","iv":"tzSag8tIj2ffo9xy"}]},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const C={"iter":600000,"salt":"4CA5VrotziCV8/esqYa1uw==","checkIv":"uulEJ8oouy45Zt4b","check":"Nb3MAFCUdCiTXZJOqWdbtdDw","parts":[{"f":"fed13c8e-00.bin","iv":"Ur/FvwRQjDvPjrIV"},{"f":"fed13c8e-01.bin","iv":"c3KDmI5yxEzS1EWT"},{"f":"fed13c8e-02.bin","iv":"Y4kAhXklWXwjy6/9"},{"f":"fed13c8e-03.bin","iv":"lQKjIZ0qKkb6JHou"},{"f":"fed13c8e-04.bin","iv":"oAf7LH0HC3jfOXDh"},{"f":"fed13c8e-05.bin","iv":"Mg18dM2e9siMeYeB"},{"f":"fed13c8e-06.bin","iv":"osMI1JmLm4z6s9eG"},{"f":"fed13c8e-07.bin","iv":"I76Yq8biLlgYS9ux"},{"f":"fed13c8e-08.bin","iv":"QG4yrDsxXXaI0rY6"},{"f":"fed13c8e-09.bin","iv":"Otk3E7PC2Lq8FULD"},{"f":"fed13c8e-10.bin","iv":"pZIel/KtUDsQEaeZ"},{"f":"fed13c8e-11.bin","iv":"WULQ4LeaUBGCTTtN"},{"f":"fed13c8e-12.bin","iv":"pX6oDAxto3auGnj7"},{"f":"fed13c8e-13.bin","iv":"JmBFedPhlx0Ne4U7"},{"f":"fed13c8e-14.bin","iv":"F5hlKxxXhxbOK826"}]},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 $('f').onsubmit=async e=>{
   e.preventDefault();$('b').disabled=true;$('msg').textContent='Checking…';
   try{
@@ -43,12 +43,20 @@ $('f').onsubmit=async e=>{
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(C.salt),iterations:C.iter},raw,{name:'AES-GCM',length:256},false,['decrypt']);
     try{await crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.checkIv)},key,un(C.check))}
     catch{$('msg').textContent='That password isn’t right.';$('b').disabled=false;$('p').select();return}
-    const parts=[];
-    for(let i=0;i<C.parts.length;i++){
-      $('msg').textContent='Loading… '+Math.round(100*i/C.parts.length)+'%';
-      const r=await fetch(C.parts[i].f);if(!r.ok)throw 0;
-      parts.push(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.parts[i].iv)},key,await r.arrayBuffer())]));
-    }
+    const parts=[];let next=0,done=0;
+    $('msg').textContent='Loading… 0%';
+    const get=async(i,n=0)=>{
+      try{const r=await fetch(C.parts[i].f);if(!r.ok)throw 0;return await r.arrayBuffer()}
+      catch(e){if(n>2)throw e;await new Promise(r=>setTimeout(r,800*(n+1)));return get(i,n+1)}
+    };
+    const worker=async()=>{
+      while(next<C.parts.length){
+        const i=next++;
+        parts[i]=new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.parts[i].iv)},key,await get(i))]);
+        $('msg').textContent='Loading… '+Math.round(100*++done/C.parts.length)+'%';
+      }
+    };
+    await Promise.all([1,2,3,4,5].map(worker));
     const v=$('v');v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
     $('f').hidden=true;v.hidden=false;v.focus();v.play().catch(()=>{});
   }catch{$('msg').textContent='It didn’t load. Check your connection and try again.';$('b').disabled=false}
